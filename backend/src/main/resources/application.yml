@@ -59,6 +59,13 @@ management:
     web:
       exposure:
         include: health
+  endpoint:
+    health:
+      # Serves /actuator/health/liveness (process only, no dependencies) and
+      # /actuator/health/readiness (ready to take traffic) on every platform,
+      # not only when Spring detects Kubernetes.
+      probes:
+        enabled: true
   health:
     # An SMTP outage should not mark the API unhealthy and pull it out of a
     # load balancer; email sending already logs its own failures.
