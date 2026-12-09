@@ -187,7 +187,8 @@ docker/
 - **Headers and CSP**: `backend/src/main/java/com/app/boilerplate/config/SecurityConfig.java` sets a Content-Security-Policy plus `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`, and HSTS on every response.
 - **Rate limiting**: `RateLimitFilter` limits `/api/auth/**` to 5 requests per minute per client IP per path, responding `429` with a `Retry-After` header. It reads the client IP as the `X-Forwarded-For` entry `TRUSTED_PROXY_COUNT` hops from the right, not the spoofable leftmost entry. With `TRUSTED_PROXY_COUNT=0` (no proxy in front) it ignores forwarding headers and uses the socket address. It is in-memory and per instance: a multi-instance deployment needs a shared store (for example Redis) to enforce one limit across instances.
 - **JWT secret**: `JWT_SECRET` has no default and must be at least 32 bytes; the app fails fast at startup otherwise.
-- **Actuator**: only `/actuator/health` is exposed. The mail health indicator is disabled on purpose, so an SMTP outage does not mark the API unhealthy.
+- **Actuator**: only `/actuator/health` is exposed, plus the probe groups `/actuator/health/liveness` (process is up, no dependency checks) and `/actuator/health/readiness`. The mail health indicator is disabled on purpose, so an SMTP outage does not mark the API unhealthy.
+- **Logging**: with the `prod` profile, console output is one JSON object per line (Spring Boot's built-in ECS structured format); other profiles keep the plain-text pattern.
 - **Secret scanning**: gitleaks runs in CI on every push and pull request.
 - **Dependency auditing**: `npm audit --audit-level=high` and `osv-scanner` against the locked Gradle dependency graph (`backend/gradle.lockfile`) run in CI; Dependabot opens update pull requests.
 - **Dependency locking**: Gradle dependency locking is enabled (`backend/gradle.lockfile`). Refresh it after changing a dependency with `./gradlew dependencies --write-locks`.
