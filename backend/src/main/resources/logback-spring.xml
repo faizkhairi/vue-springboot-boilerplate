@@ -7,6 +7,13 @@
         </encoder>
     </appender>
 
+    <!-- JSON console appender for production (Spring Boot structured logging, ECS format) -->
+    <appender name="CONSOLE_JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+            <format>ecs</format>
+        </encoder>
+    </appender>
+
     <!-- File appender for production -->
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/application.log</file>
@@ -33,14 +40,12 @@
         </encoder>
     </appender>
 
-    <!-- Logger for audit events -->
-    <logger name="audit" level="INFO" additivity="false">
-        <appender-ref ref="AUDIT_FILE"/>
-        <appender-ref ref="CONSOLE"/>
-    </logger>
-
     <!-- Development profile -->
     <springProfile name="dev">
+        <logger name="audit" level="INFO" additivity="false">
+            <appender-ref ref="AUDIT_FILE"/>
+            <appender-ref ref="CONSOLE"/>
+        </logger>
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
         </root>
@@ -50,15 +55,23 @@
 
     <!-- Production profile -->
     <springProfile name="prod">
+        <logger name="audit" level="INFO" additivity="false">
+            <appender-ref ref="AUDIT_FILE"/>
+            <appender-ref ref="CONSOLE_JSON"/>
+        </logger>
         <root level="INFO">
             <appender-ref ref="FILE"/>
-            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="CONSOLE_JSON"/>
         </root>
         <logger name="com.app.boilerplate" level="INFO"/>
     </springProfile>
 
     <!-- Default (if no profile specified) -->
     <springProfile name="!dev &amp; !prod">
+        <logger name="audit" level="INFO" additivity="false">
+            <appender-ref ref="AUDIT_FILE"/>
+            <appender-ref ref="CONSOLE"/>
+        </logger>
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
         </root>
