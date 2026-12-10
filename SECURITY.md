@@ -26,7 +26,7 @@ This boilerplate ships with, and CI enforces:
 - **Rate limiting** on `/api/auth/**` (`RateLimitFilter`): 5 requests per minute per client IP per path, returning `429` with a `Retry-After` header. It keys on the `X-Forwarded-For` entry `TRUSTED_PROXY_COUNT` hops from the right, not the spoofable leftmost entry. It is in-memory and per instance: use a shared store (for example Redis) behind a load balancer with more than one instance.
 - **Required JWT secret**: `JWT_SECRET` has no default and must be at least 32 bytes (256 bits); the app fails fast at startup if it is missing or too short.
 - **Password hashing** with BCrypt (strength 12).
-- **Actuator surface**: only `/actuator/health` is exposed. The mail health indicator is disabled on purpose, so an SMTP outage does not mark the API unhealthy.
+- **Actuator surface**: only `/actuator/health` and its probe groups (`/actuator/health/liveness`, `/actuator/health/readiness`) are exposed. The mail health indicator is disabled on purpose, so an SMTP outage does not mark the API unhealthy.
 - **Dependency locking**: Gradle dependency locking is enabled (`backend/gradle.lockfile`), pinning the resolved dependency graph.
 - **Secret scanning**: gitleaks runs in CI on every push and pull request.
 - **Dependency auditing**: `npm audit --audit-level=high` and `osv-scanner` against `backend/gradle.lockfile` run in CI, and Dependabot opens automated dependency update pull requests.

@@ -166,6 +166,17 @@ class AuthControllerTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void healthProbesAreEnabledAndPublic() throws Exception {
+        // No Authorization header: the orchestrator calls these anonymously.
+        mockMvc.perform(get("/actuator/health/liveness"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+        mockMvc.perform(get("/actuator/health/readiness"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
     private com.app.boilerplate.user.User testUser() {
         com.app.boilerplate.user.User user = new com.app.boilerplate.user.User();
         user.setEmail("actuator-probe@example.com");
