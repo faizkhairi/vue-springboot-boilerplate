@@ -2,9 +2,11 @@ package com.app.boilerplate.common;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.logging.LoggingSystem;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
@@ -27,6 +29,18 @@ class ProdLoggingTest {
             .withDatabaseName("test")
             .withUsername("test")
             .withPassword("test");
+
+    /**
+     * The logging system is JVM-wide: the first Spring context to start (here, one of the
+     * default-profile test contexts) initializes it, and later contexts skip initialization
+     * while it is marked initialized. Spring Boot 4.1.1 reset that mark as a side effect of
+     * pausing cached test contexts; 4.1.2 no longer does (spring-boot issue 51959), so the
+     * prod-profile logback config would be ignored. Reset it here, before this context starts.
+     */
+    @BeforeAll
+    static void resetLoggingSystem() {
+        LoggingSystem.get(ProdLoggingTest.class.getClassLoader()).cleanUp();
+    }
 
     @DynamicPropertySource
     static void configureDatasource(DynamicPropertyRegistry registry) {
