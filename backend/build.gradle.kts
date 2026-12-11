@@ -71,6 +71,10 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    // Print the full assertion text in CI logs; the default short format hides it.
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     finalizedBy(tasks.jacocoTestReport)
 }
 
