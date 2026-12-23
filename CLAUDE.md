@@ -2,7 +2,7 @@
 
 ## Overview
 
-Monorepo: Spring Boot 4.1.1 (Java 25) backend + Vue 3 + Vite frontend. JWT auth (jjwt 0.13.0), PostgreSQL, Flyway, Spring Mail + Thymeleaf, springdoc-openapi. Frontend: Pinia, Vue Router, Tailwind CSS 4, a small set of Shadcn-vue-style UI components.
+Monorepo: Spring Boot 4.1 (Java 25) backend + Vue 3 + Vite frontend. JWT auth (jjwt 0.13.0), PostgreSQL, Flyway, Spring Mail + Thymeleaf, springdoc-openapi. Frontend: Pinia, Vue Router, Tailwind CSS 4, a small set of Shadcn-vue-style UI components.
 
 ## Quick Start
 

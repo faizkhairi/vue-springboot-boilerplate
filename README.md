@@ -4,7 +4,7 @@ Full-stack monorepo template: Vue 3 + Vite frontend, Spring Boot backend. JWT au
 
 ## Features
 
-- **Backend**: Spring Boot 4.1.1 (Java 25), Spring Security 7 with a stateless JWT filter, Spring Data JPA, Flyway migrations, Spring Mail + Thymeleaf email templates, springdoc-openapi (Swagger UI)
+- **Backend**: Spring Boot 4.1 (Java 25), Spring Security 7 with a stateless JWT filter, Spring Data JPA, Flyway migrations, Spring Mail + Thymeleaf email templates, springdoc-openapi (Swagger UI)
 - **Frontend**: Vue 3, Vite, Pinia, Vue Router, Tailwind CSS 4, a small set of Shadcn-vue-style UI components (button, card); Axios API client
 - **Security hardening**: CSP and other security headers on every response, a per-IP rate limiter on `/api/auth/**`, a required `JWT_SECRET` with a minimum length the app enforces at startup
 - **Testing**: Backend JUnit 5 + Testcontainers (PostgreSQL) with a JaCoCo coverage floor; frontend Vitest (unit, with a coverage floor) and Playwright (e2e)
@@ -222,7 +222,7 @@ Before deploying anywhere else: apply Flyway migrations against the target datab
 
 | Layer | Technology | External Account? |
 |-------|-----------|-------------------|
-| Backend framework | Spring Boot 4.1.1 (Java 25) | No |
+| Backend framework | Spring Boot 4.1 (Java 25) | No |
 | Security | Spring Security 7, JWT (jjwt 0.13.0) | No |
 | Database | PostgreSQL 16 + Flyway | No |
 | API docs | springdoc-openapi 3.1.1 (Swagger UI) | No |
